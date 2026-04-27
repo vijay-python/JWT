@@ -34,3 +34,21 @@ class Tag(Base):
     created_by = Column(Integer)
     last_updated_date = Column(TIMESTAMP, server_default=func.now())
     last_updated_by = Column(Integer)
+
+
+class Shot(Base):
+    __tablename__ = "shot"
+
+    id = Column(Integer, primary_key=True, index=True)
+    studio_id = Column(Integer, ForeignKey("studio_table.studio_id"))
+    shot_id = Column(Integer,nullable = False)
+    tag_id = Column(String,ForeignKey("tag_table.tag_name"))
+    shot_code = Column(Integer,nullable = False)
+    shot_path = Column(String, nullable=False)
+    frame_range = Column(Integer,nullable = False)
+    description = Column(String, nullable=False)
+    is_deleted = Column(SmallInteger, default=0)
+    created_date = Column(TIMESTAMP, server_default=func.now())
+    created_by = Column(Integer)
+    last_updated_date = Column(TIMESTAMP, server_default=func.now())
+    last_updated_by = Column(Integer)

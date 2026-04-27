@@ -12,7 +12,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
-# ✅ GLOBAL BLACKLIST
+
 blacklisted_tokens = set()
 
 
@@ -47,7 +47,7 @@ def get_current_user(
         headers={"WWW-Authenticate": "Bearer"},
     )
 
-    # ✅ CHECK BLACKLIST
+
     if token in blacklisted_tokens:
         raise HTTPException(status_code=401, detail="Token is logged out")
 

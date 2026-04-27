@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-DATABASE_URL = "postgresql://postgres:Password%401234@localhost:5432/spell"
+DATABASE_URL = "postgresql://postgres:newpassword@localhost:5432/spell"
 
 engine = create_engine(DATABASE_URL)
 
