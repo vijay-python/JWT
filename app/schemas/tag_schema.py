@@ -6,7 +6,7 @@ from typing import Optional
 class Tag_get(BaseModel):
     id : int
     studio_id :int
-    tag_name : str
+    name : str
     description : Optional[str]
     created_by :Optional[int]
     last_updated_by : Optional[int]
@@ -14,12 +14,13 @@ class Tag_get(BaseModel):
 
 class TagCreate(BaseModel):
     studio_id: int
-    tag_name: str
+    shot_id : int
+    name: str
     description: str
 
 
 class TagUpdate(BaseModel):
-    tag_name: str
+    name: str
     description: str
 
 

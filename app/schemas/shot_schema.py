@@ -3,28 +3,33 @@ from typing import Optional
 
 
 
-class Tag_get(BaseModel):
+class Shot_get(BaseModel):
     id : int
     studio_id :int
-    shot_id : int
-    tag_name : str
+    shot_code :int
+    shot_path :str
+    frame_range : int
     description : Optional[str]
     created_by :Optional[int]
     last_updated_by : Optional[int]
 
 
-class TagCreate(BaseModel):
-    studio_id: int
-    tag_name: str
-    description: str
+class ShotCreate(BaseModel):
+    studio_id :int
+    shot_code :int
+    shot_path :str
+    frame_range : int
+    description : Optional[str]
 
 
-class TagUpdate(BaseModel):
-    tag_name: str
-    description: str
+class ShotUpdate(BaseModel):
+    shot_code : int
+    shot_path  : int
+    frame_range  : int
+    description  :int
 
 
-class TagResponse(TagCreate):
+class ShotResponse(ShotCreate):
     id: int
 
     class Config:

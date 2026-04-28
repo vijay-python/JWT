@@ -28,7 +28,7 @@ def get_tag_id(db: Session, id: int, user_id: int):
 def create_tag(db: Session, tag, user_id: int):
     try:
         new_tag = Tag(**tag.dict())
-        studio = db.query(Studio).filter(Studio.studio_id == tag.studio_id).first()
+        studio = db.query(Studio).filter(Studio.id == tag.studio_id).first()
         if not studio:
             raise HTTPException(status_code=404, detail="Studio not found")
         new_tag.created_by = user_id

@@ -29,7 +29,7 @@ def get_studios(db: Session):
 
 def get_studio(db: Session, studio_id: int):
     try:
-        studio = db.query(Studio).filter(Studio.studio_id == studio_id).first()
+        studio = db.query(Studio).filter(Studio.id == studio_id).first()
         if not studio:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Studio not found")
         return studio
@@ -39,7 +39,7 @@ def get_studio(db: Session, studio_id: int):
 
 def update_studio(studio_id: int, studio, db: Session):
     try:
-        db_studio = db.query(Studio).filter(Studio.studio_id == studio_id).first()
+        db_studio = db.query(Studio).filter(Studio.id == studio_id).first()
         if not db_studio:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Studio not found")
         for key, value in studio.dict().items():
@@ -54,7 +54,7 @@ def update_studio(studio_id: int, studio, db: Session):
 
 def delete_studio(db: Session, studio_id: int):
     try:
-        db_studio = db.query(Studio).filter(Studio.studio_id == studio_id).first()
+        db_studio = db.query(Studio).filter(Studio.id == studio_id).first()
         if not db_studio:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Studio not found")
         db.delete(db_studio)

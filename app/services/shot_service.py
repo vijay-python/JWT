@@ -27,22 +27,18 @@ def get_shot_id(db: Session, id: int, user_id: int):
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=str(e))
     
 
-def create_shots(db: Session, shots: List, user_id: int):
+def create_shot(db: Session, shot, user_id: int):
     try:
-        new_shots = []
-        for shot in shots:
-            studio = db.query(Studio).filter(Studio.studio_id == shot.studio_id).first()
-            if not studio:
-                raise HTTPException(status_code=404, detail=f"Studio {shot.studio_id} not found")
-            new_shot = Shot(**shot.dict())
-            new_shot.created_by = user_id
-            new_shot.last_updated_by = user_id
-            db.add(new_shot)
-            new_shots.append(new_shot)
+        studio = db.query(Studio).filter(Studio.id == shot.studio_id).first()
+        if not studio:
+            raise HTTPException(status_code=404, detail=f"Studio {shot.studio_id} not found")
+        shot = Shot(**shot.dict())
+        shot.created_by = user_id
+        shot.last_updated_by = user_id
+        db.add(shot)
         db.commit()
-        for s in new_shots:
-            db.refresh(s)
-        return new_shots
+        db.refresh(shot)
+        return shot
     except Exception as e:
         db.rollback()
         raise HTTPException(status_code=500,detail=str(e))

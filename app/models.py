@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer, String, SmallInteger, ForeignKey, TIMEST
 from .database import Base
 
 class User(Base):
-    __tablename__ = "USER"
+    __tablename__ = "user"
 
     id = Column(Integer, primary_key=True, index=True)
     first_name = Column(String, nullable=False)
@@ -16,18 +16,19 @@ class User(Base):
 
 
 class Studio(Base):
-    __tablename__ = "studio_table"
+    __tablename__ = "studio"
 
-    studio_id = Column(Integer,primary_key=True, nullable=False)
+    id = Column(Integer,primary_key=True,index=True)
     studio_name = Column(String, nullable=False)
 
 
 class Tag(Base):
-    __tablename__ = "tag_table"
+    __tablename__ = "tag"
 
     id = Column(Integer, primary_key=True, index=True)
-    studio_id = Column(Integer, ForeignKey("studio_table.studio_id"))
-    tag_name = Column(String, nullable=False)
+    studio_id = Column(Integer, ForeignKey("studio.id"))
+    shot_id = Column(Integer,ForeignKey("shot.id"))
+    name = Column(String, nullable=False)
     description = Column(String, nullable=False)
     is_deleted = Column(SmallInteger, default=0)
     created_date = Column(TIMESTAMP, server_default=func.now())
@@ -40,9 +41,7 @@ class Shot(Base):
     __tablename__ = "shot"
 
     id = Column(Integer, primary_key=True, index=True)
-    studio_id = Column(Integer, ForeignKey("studio_table.studio_id"))
-    shot_id = Column(Integer,nullable = False)
-    tag_id = Column(String,ForeignKey("tag_table.tag_name"))
+    studio_id = Column(Integer, ForeignKey("studio.id"))
     shot_code = Column(Integer,nullable = False)
     shot_path = Column(String, nullable=False)
     frame_range = Column(Integer,nullable = False)

@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from .database import Base, engine
 from . import models
-from .routers import tag_router,studio_router,user_router,auth
+from .routers import tag_router,studio_router,user_router,auth,shot_router
 
 app = FastAPI()
 
@@ -17,4 +17,5 @@ def root():
 app.include_router(user_router.router)
 app.include_router(auth.router)
 app.include_router(studio_router.router)
+app.include_router(shot_router.router)
 app.include_router(tag_router.router)

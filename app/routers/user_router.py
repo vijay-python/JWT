@@ -10,7 +10,7 @@ router = APIRouter(
     )
 
 
-@router.get("/all",response_model= Userres)
+@router.get("/all",response_model= list[Userres])
 def get_all(db: Session = Depends(get_db)):
     return user_service.get_users(db)
 

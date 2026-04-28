@@ -1,20 +1,15 @@
 from pydantic import BaseModel
 
 
-# Common fields
 class StudioBase(BaseModel):
     studio_name: str
 
 
-# For creating studio
 class StudioCreate(StudioBase):
-    studio_id: int
+    pass
 
-
-# Response (GET)
 class StudioResponse(StudioBase):
-    # id: int
-    studio_id: int
+    id: int
 
     class Config:
         from_attributes = True
